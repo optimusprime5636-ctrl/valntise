@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        /* Theme: Pink and White */
+        body {
+            background-color: #fff0f5; /* Lavender Blush */
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        h1 {
+            color: #ff1493; /* Deep Pink */
+            font-size: 2.5rem;
+        }
+
+        .buttons {
+            margin-top: 30px;
+            position: relative;
+            width: 100%;
+            height: 100px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+            position: absolute;
+        }
+
+        #yesBtn {
+            background-color: #ff69b4; /* Hot Pink */
+            color: white;
+            left: 35%; /* Default Laptop Position */
+        }
+
+        #noBtn {
+            background-color: #ffffff;
+            color: #ff1493;
+            border: 2px solid #ff1493;
+            left: 55%; /* Default Laptop Position */
+        }
+
+        /* Responsive for Phone */
+        @media (max-width: 600px) {
+            #yesBtn { left: 20%; }
+            #noBtn { left: 55%; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="question">Will you be my Valentine? ❤️</h1>
+    
+    <div class="buttons" id="btnContainer">
+        <button id="yesBtn" onclick="celebrate()">YES</button>
+        <button id="noBtn" onmouseover="moveNo()" onclick="moveNo()">NO</button>
+    </div>
+
+    <script>
+        // No button-e odikkaan ulla function
+        function moveNo() {
+            const noBtn = document.getElementById('noBtn');
+            
+            // Screen limits calculate cheyyunnu
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = "fixed";
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+        }
+
+        // Yes click cheythaal ulla message
+        function celebrate() {
+            document.getElementById('question').innerHTML = "I knew it! Love you! 😍✨";
+            document.getElementById('btnContainer').style.display = "none";
+            document.body.style.backgroundColor = "#ffb6c1"; // Background color change
+        }
+    </script>
+</body>
+</html>
